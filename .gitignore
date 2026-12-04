@@ -1,0 +1,14 @@
+# Python virtual environments
+lmvenv/
+LMvenv/
+__pycache__/
+
+# Your private data
+*.db
+
+# Node packages and build output
+node_modules/
+dist/
+
+# Secrets, if you ever add any
+.env
