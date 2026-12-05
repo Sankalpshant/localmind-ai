@@ -38,4 +38,17 @@ Python, FastAPI, SQLite, React (Vite), Ollama
 - Single user, local only, no login
 
 ## Evaluation
-Results to be added.
+`backend/eval.py` runs 10 questions, 3 times each (30 runs), against a small invented document (`eval_doc.txt`). Questions: 6 about the document, 1 whose answer is not in the document, 3 general-knowledge questions that need no file. Scoring is keyword matching, so it is crude.
+
+| Similarity cutoff (MIN_SCORE) | Doc questions | Missing-answer question | General questions | Total |
+|---|---|---|---|---|
+| 0.40 | 18/18 | 3/3 | 0/9 | 21/30 (70%) |
+| 0.55 | 15/18 | 3/3 | 9/9 | 27/30 (90%) |
+
+**What I found:** at 0.40, every question got document chunks attached, and the RAG prompt told the model to say it could not find the answer if the passages did not contain it. So it refused to answer "What is the capital of France?". Printing the real similarity scores showed related questions at 0.81 and 0.62 but unrelated ones at 0.51 and 0.50, so a 0.40 cutoff let everything in.
+
+Raising the cutoff to 0.55 fixed the general questions but broke "What time does support close?" (0/3), because the correct chunk scored below the cutoff. This is a retrieval failure, not a model failure. Related and unrelated scores are only about 0.11 apart, so one cutoff cannot separate them cleanly.
+
+**Limits of this evaluation:** only 10 questions, only one "missing" question (a weak hallucination test), keyword scoring, and a single invented document.
+
+**Next:** fix the support-hours miss (smaller chunks or a reworded RAG prompt, one change at a time), add more "missing" questions, and compare 4B against 9B.
