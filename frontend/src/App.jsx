@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/source-serif-4";
 import "./App.css";
 import Memories from "./Memories";
 import Documents from "./Documents";
@@ -46,7 +48,7 @@ export default function App() {
     loadConversations();
   }
 
-   async function send() {
+  async function send() {
     const text = input.trim();
     if (!text || loading) return;
     setError("");
@@ -73,7 +75,7 @@ export default function App() {
       ]);
       loadConversations();
     } catch {
-      setError("Something went wrong. Are the backend and Ollama running?");
+      setError("Something went wrong. Check that the backend and Ollama are running.");
     } finally {
       setLoading(false);
     }
@@ -82,45 +84,76 @@ export default function App() {
   return (
     <div className="app">
       <div className="sidebar">
-        <button className="new" onClick={newChat}>+ New chat</button>
-        {conversations.map((c) => (
-          <div
-            key={c.id}
-            className={`convo ${c.id === activeId ? "active" : ""}`}
-            onClick={() => openConversation(c.id)}
-          >
-            <span>{c.title}</span>
-            <button onClick={(e) => { e.stopPropagation(); deleteChat(c.id); }}>✕</button>
-          </div>
-        ))}
+        <div className="brand">
+          <div className="brand-name">LocalMind</div>
+          <div className="brand-sub">Runs on this laptop</div>
+        </div>
+        <button className="new" onClick={newChat}>New chat</button>
+        <div className="convos">
+          {conversations.map((c) => (
+            <div
+              key={c.id}
+              className={`convo ${c.id === activeId ? "active" : ""}`}
+              onClick={() => openConversation(c.id)}
+            >
+              <span>{c.title}</span>
+              <button
+                aria-label="Delete chat"
+                onClick={(e) => { e.stopPropagation(); deleteChat(c.id); }}
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
         <Documents />
         <Memories />
       </div>
+
       <div className="main">
+        <div className="topbar">qwen3.5:4b on this laptop</div>
         <div className="messages">
-          {messages.map((m, i) => (
-            <div key={i} className={`msg ${m.role}`}>
-              {m.content}
-              {m.sources && m.sources.length > 0 && (
-                <div className="sources">
-                  Sources:{" "}
-                  {m.sources.map((s, j) => `[${j + 1}] ${s.name}, p.${s.page}`).join(" · ")}
+          <div className="thread">
+            {messages.length === 0 && !loading && (
+              <div className="empty">
+                <h1>What can I help with?</h1>
+                <p>Ask anything, or upload a file and ask about it. Chats, memories and files stay on this laptop.</p>
+              </div>
+            )}
+            {messages.map((m, i) => (
+              <div key={i} className={`msg ${m.role}`}>
+                <div className="msg-body">{m.content}</div>
+                {m.sources && m.sources.length > 0 && (
+                  <div className="sources">
+                    <span>Sources</span>
+                    {m.sources.map((s, j) => (
+                      <span key={j} className="chip">[{j + 1}] {s.name}, page {s.page}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+            {loading && (
+              <div className="msg assistant">
+                <div className="typing" aria-label="LocalMind is thinking">
+                  <span /><span /><span />
                 </div>
-              )}
-            </div>
-          ))}
-          {loading && <div className="status">LocalMind is thinking...</div>}
-          <div ref={bottomRef} />
+              </div>
+            )}
+            <div ref={bottomRef} />
+          </div>
         </div>
-        {error && <div className="error">{error}</div>}
-        <div className="inputbar">
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && send()}
-            placeholder="Type a message..."
-          />
-          <button onClick={send} disabled={loading}>Send</button>
+        {error && <div className="banner">{error}</div>}
+        <div className="composer-wrap">
+          <div className="composer">
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && send()}
+              placeholder="Message LocalMind"
+            />
+            <button onClick={send} disabled={loading}>Send</button>
+          </div>
         </div>
       </div>
     </div>
