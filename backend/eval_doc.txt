@@ -1,0 +1,11 @@
+Zorvia Labs is a software company founded in 2019 in Pune by Meera Kulkarni. As of 2026 the company has 42 employees.
+
+Zorvia's flagship product is Tessera, a scheduling tool for hospitals. Tessera lets hospital staff plan shifts, book operating rooms and track equipment.
+
+Pricing: the Starter plan costs 1,499 rupees per month. The Pro plan costs 4,999 rupees per month and adds reporting and priority support.
+
+Refund policy: refunds are available within 21 days of purchase. Annual plans can be refunded within 45 days of purchase.
+
+Support is available Monday to Friday, from 9 am to 6 pm IST. Customers can email help@zorvia.example.
+
+Data security: all customer data is stored in a data center in Mumbai. Backups are made every 6 hours.

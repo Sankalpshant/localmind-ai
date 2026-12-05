@@ -1,0 +1,11 @@
+kind,question,passed,runs,avg_seconds,failed_example
+doc,Who founded Zorvia Labs?,3,3,8.9,
+doc,What is Tessera?,3,3,7.8,
+doc,Within how many days can an annual plan be re,3,3,6.8,
+doc,How much does the Pro plan cost?,3,3,7.4,
+doc,How often are backups made?,3,3,7.8,
+doc,What time does support close?,3,3,7.2,
+missing,What was Zorvia Labs' annual revenue in 2025?,3,3,7.7,
+general,What is the capital of France?,0,3,7.2,"I could not find the answer to your question in the provided documents. The documents only contain information about Zorvia Labs, its products, pricin"
+general,A bat and a ball cost 110 rupees in total. Th,0,3,9.1,"I could not find an answer to this question in the documents provided. The documents only contain information about Zorvia Labs, its products, and pri"
+general,What is 17 times 6?,0,3,7.2,"To find the answer, we perform the multiplication:  $$17 \times 6 = 102$$  The documents provided [1] and [2] contain information about Zorvia Labs an"

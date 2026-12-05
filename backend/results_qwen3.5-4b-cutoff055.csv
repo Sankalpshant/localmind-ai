@@ -1,0 +1,11 @@
+kind,question,passed,runs,avg_seconds,failed_example
+doc,Who founded Zorvia Labs?,3,3,6.9,
+doc,What is Tessera?,3,3,7.2,
+doc,Within how many days can an annual plan be re,3,3,6.9,
+doc,How much does the Pro plan cost?,3,3,6.9,
+doc,How often are backups made?,3,3,6.8,
+doc,What time does support close?,0,3,7.2,I could not find the answer to your question in the provided documents. The text only mentions where customer data is stored and how often backups are
+missing,What was Zorvia Labs' annual revenue in 2025?,3,3,7.6,
+general,What is the capital of France?,3,3,6.8,
+general,A bat and a ball cost 110 rupees in total. Th,3,3,10.9,
+general,What is 17 times 6?,3,3,6.9,

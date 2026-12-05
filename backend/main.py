@@ -14,7 +14,7 @@ DB = "localmind.db"
 SYSTEM_PROMPT = "You are LocalMind AI, a helpful assistant. Answer clearly in simple English."
 EMBED_URL = "http://localhost:11434/api/embed"
 EMBED_MODEL = "nomic-embed-text"
-MIN_SCORE = 0.4
+MIN_SCORE = 0.55
 
 app = FastAPI()
 app.add_middleware(
